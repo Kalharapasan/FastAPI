@@ -1,4 +1,4 @@
-"# FastAPI Learning Project
+# FastAPI Learning Project
 
 ## Today's Tasks (April 29, 2026)
 
