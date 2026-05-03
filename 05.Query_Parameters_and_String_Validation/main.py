@@ -1,13 +1,21 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Query
 from pydantic import BaseModel
 from typing import Optional
 
 app = FastAPI()
 
 @app.get("/user")
-async def read_user(q:str |None =None):
+async def read_user(massge:str |None =None):
     result = {"user":[{"user_job":"Software Engineer"},{"salary":500000.00}]}
-    if q:
-        result.update({"q":q})
+    if massge:
+        result.update({"massge":massge})
+    return result
+
+
+@app.get("/userii")
+async def read_userII(massge:str |None =Query(None,max_length=10)):
+    result = {"user":[{"user_job":"Software Engineer"},{"salary":500000.00}]}
+    if massge:
+        result.update({"massge":massge})
     return result
     
