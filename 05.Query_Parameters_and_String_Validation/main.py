@@ -49,3 +49,20 @@ async def read_userVI(massge:list[str]=Query(["Hello","Can I help You"])):
     if massge:
         result.update({"massge":massge})
     return result
+
+
+@app.get("/uservii")
+async def read_userVII(massge:str |None =Query(
+    None,
+    min_length=3,
+    max_length=10,
+    title="This is User Massege",
+    description="Enter You Massege",
+    deprecated=True,
+    alias='user-masseage')
+                       ):
+    
+    result = {"user":[{"user_name":"Pasan"},{"user_age":20}]}
+    if massge:
+        result.update({"massge":massge})
+    return result
