@@ -34,3 +34,11 @@ async def read_userIV(massge:str |None =Query("Hello",min_length=3,max_length=10
     if massge:
         result.update({"massge":massge})
     return result
+
+
+@app.get("/userv")
+async def read_userV(massge:str=Query(...,min_length=3,max_length=10)):
+    result = {"user":[{"user_job":"Software Engineer"},{"salary":500000.00}]}
+    if massge:
+        result.update({"massge":massge})
+    return result
