@@ -32,7 +32,7 @@ async def create_user_with_put(user_id:int,user:User,q:str | None = None):
 
 @app.get("/user")
 async def read_user(q:str |None =None):
-    result = {"user_id":user_id,**user.dict()}
+    result = {"user":[{"user_job":"Software Engineer"},{"salary":500000.00}]}
     if q:
         result.update({"q":q})
     return result
