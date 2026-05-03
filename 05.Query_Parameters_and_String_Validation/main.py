@@ -66,3 +66,9 @@ async def read_userVII(massge:str |None =Query(
     if massge:
         result.update({"massge":massge})
     return result
+
+@app.get("/user/hidden")
+async def hidden_qurey_route(hidden_query : str | None =Query(None,include_in_schema=False)):
+    if hidden_query:
+        return{"hidden_query":hidden_query}
+    return {"hidden_query":"Not found"}
