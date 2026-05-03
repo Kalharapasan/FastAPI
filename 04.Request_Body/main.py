@@ -27,6 +27,9 @@ async def create_userII(user:User) :
         user_dct.update({"full_name":fullname})
     return user_dct
 
-@app.put("user/{user_id}")
-async def create_user_with_put(user_id:int,user:User):
-    return{"user_id":user_id,**user_dct()}
+@app.put("/userII/{user_id}")
+async def create_user_with_put(user_id:int,user:User,q=str |None =None):
+    result = {"user_id":user_id,**user.dict()}
+    if q:
+        result.update({"q":q})
+    return result
