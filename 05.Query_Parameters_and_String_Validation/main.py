@@ -13,7 +13,14 @@ async def read_user(massge:str |None =None):
 
 
 @app.get("/userii")
-async def read_userII(massge:str |None =Query(None,max_length=10,regex="Hello")):
+async def read_userII(massge:str |None =Query(None,max_length=10)):
+    result = {"user":[{"user_job":"Software Engineer"},{"salary":500000.00}]}
+    if massge:
+        result.update({"massge":massge})
+    return result
+
+@app.get("/useriii")
+async def read_userIII(massge:str |None =Query(None,max_length=10,regex="Hello")):
     result = {"user":[{"user_job":"Software Engineer"},{"salary":500000.00}]}
     if massge:
         result.update({"massge":massge})
